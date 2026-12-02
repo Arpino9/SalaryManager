@@ -22,6 +22,7 @@ global using System.Windows.Controls;
 global using System.Windows.Forms;
 
 // Domain層
+global using SalaryManager.Domain.Attributes;
 global using SalaryManager.Domain.Entities;
 global using SalaryManager.Domain.Exceptions;
 global using SalaryManager.Domain.Modules.Helpers;
