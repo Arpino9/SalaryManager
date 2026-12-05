@@ -3,91 +3,78 @@
 /// <summary>
 /// Entity - 控除額
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="yearMonth">年月</param>
-/// <param name="healthInsurance">健康保険</param>
-/// <param name="nursingInsurance">介護保険</param>
-/// <param name="welfareAnnuity">厚生年金</param>
-/// <param name="employmentInsurance">雇用保険</param>
-/// <param name="incomeTax">所得税</param>
-/// <param name="municipalTax">市町村税</param>
-/// <param name="friendshipAssociation">互助会</param>
-/// <param name="yearEndTaxAdjustment">年末調整他</param>
-/// <param name="remarks">備考</param>
-/// <param name="totalDeduct">控除額計</param>
-[Table("Deduction")]
-[JPTable("控除額")]
-public sealed record class DeductionEntity(
-    int id,
-    DateOnly yearMonth,
-    double healthInsurance,
-    double nursingInsurance,
-    double welfareAnnuity,
-    double employmentInsurance,
-    double incomeTax,
-    double municipalTax,
-    double friendshipAssociation,
-    double yearEndTaxAdjustment,
-    string remarks,
-    double totalDeduct) : ITableEntity
+[TableName("Deduction", "控除額")]
+public sealed record class DeductionEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID => id;
+    public DeductionEntity(
+        int id,
+        DateOnly yearMonth,
+        double healthInsurance,
+        double nursingInsurance,
+        double welfareAnnuity,
+        double employmentInsurance,
+        double incomeTax,
+        double municipalTax,
+        double friendshipAssociation,
+        double yearEndTaxAdjustment,
+        string remarks,
+        double totalDeduct)
+    {
+        base.ID = id;
+        this.YearMonth = yearMonth;
+        this.HealthInsurance = new MoneyValue(healthInsurance);
+        this.NursingInsurance = new MoneyValue(nursingInsurance);
+        this.WelfareAnnuity = new MoneyValue(welfareAnnuity);
+        this.EmploymentInsurance = new MoneyValue(employmentInsurance);
+        this.IncomeTax = new MoneyValue(incomeTax);
+        this.MunicipalTax = new MoneyValue(municipalTax);
+        this.FriendshipAssociation = new MoneyValue(friendshipAssociation);
+        this.YearEndTaxAdjustment = yearEndTaxAdjustment;
+        this.Remarks = remarks;
+        this.TotalDeduct = new MoneyValue(totalDeduct);
+    }
 
     /// <summary> 年月 </summary>
-    [Column("YearMonth")]
-    [JPColumn("年月", true)]
-    public DateOnly YearMonth => yearMonth;
+    [ColumnName("YearMonth", "年月", false)]
+    public DateOnly YearMonth { get; }
 
     /// <summary> 健康保険 </summary>
-    [Column("HealthInsurance")]
-    [JPColumn("健康保険", true)]
-    public MoneyValue HealthInsurance => new MoneyValue(healthInsurance);
+    [ColumnName("HealthInsurance", "健康保険")]
+    public MoneyValue HealthInsurance { get; }
 
     /// <summary> 介護保険 </summary>
-    [Column("NursingInsurance")]
-    [JPColumn("介護保険", true)]
-    public MoneyValue NursingInsurance => new MoneyValue(nursingInsurance);
+    [ColumnName("NursingInsurance", "介護保険")]
+    public MoneyValue NursingInsurance { get; }
 
     /// <summary> 厚生年金 </summary>
-    [Column("WelfareAnnuity")]
-    [JPColumn("厚生年金", true)]
-    public MoneyValue WelfareAnnuity => new MoneyValue(welfareAnnuity);
+    [ColumnName("WelfareAnnuity", "厚生年金")]
+    public MoneyValue WelfareAnnuity { get; }
 
     /// <summary> 雇用保険 </summary>
-    [Column("EmploymentInsurance")]
-    [JPColumn("雇用保険", true)]
-    public MoneyValue EmploymentInsurance => new MoneyValue(employmentInsurance);
+    [ColumnName("EmploymentInsurance", "雇用保険")]
+    public MoneyValue EmploymentInsurance { get; }
 
     /// <summary> 所得税 </summary>
-    [Column("IncomeTax")]
-    [JPColumn("所得税", true)]
-    public MoneyValue IncomeTax => new MoneyValue(incomeTax);
+    [ColumnName("IncomeTax", "所得税")]
+    public MoneyValue IncomeTax { get; }
 
     /// <summary> 市町村税 </summary>
-    [Column("MunicipalTax")]
-    [JPColumn("市町村税", true)]
-    public MoneyValue MunicipalTax => new MoneyValue(municipalTax);
+    [ColumnName("MunicipalTax", "市町村税")]
+    public MoneyValue MunicipalTax { get; }
 
     /// <summary> 互助会 </summary>
-    [Column("FriendshipAssociation")]
-    [JPColumn("互助会", true)]
-    public MoneyValue FriendshipAssociation => new MoneyValue(friendshipAssociation);
+    [ColumnName("FriendshipAssociation", "互助会")]
+    public MoneyValue FriendshipAssociation { get; }
 
     /// <summary> 年末調整他 </summary>
-    [Column("YearEndTaxAdjustment")]
-    [JPColumn("年末調整他", true)]
-    public double YearEndTaxAdjustment => yearEndTaxAdjustment;
+    [ColumnName("YearEndTaxAdjustment", "年末調整他")]
+    public double YearEndTaxAdjustment { get; }
 
     /// <summary> 備考 </summary>
-    [Column("Remarks")]
-    [JPColumn("備考", true)]
-    public string Remarks => remarks;
+    [ColumnName("Remarks", "備考")]
+    public string Remarks { get; }
 
     /// <summary> 控除額計 </summary>
-    [Column("TotalDeduct")]
-    [JPColumn("控除額計", true)]
-    public MoneyValue TotalDeduct => new MoneyValue(totalDeduct);
+    [ColumnName("TotalDeduct", "控除額計")]
+    public MoneyValue TotalDeduct { get; }
 }

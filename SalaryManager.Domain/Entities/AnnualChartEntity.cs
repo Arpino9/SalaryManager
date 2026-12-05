@@ -3,42 +3,36 @@
 /// <summary>
 /// 月収一覧
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="yearMonth">年月</param>
-/// <param name="totalSalary">支給額計</param>
-/// <param name="totalDeductedSalary">差引支給額</param>
-/// <param name="totalSideBusiness">副業額</param>
-[Table("Allowance, Deduction")]
-[JPTable("月収一覧")]
-public sealed record class AnnualChartEntity(
-    int id,
-    DateTime yearMonth,
-    int totalSalary,
-    int totalDeductedSalary,
-    int totalSideBusiness) : ITableEntity
+[TableName("AnnualChart", "月収一覧")]
+public sealed record class AnnualChartEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID => id;
+    public AnnualChartEntity(
+        int id,
+        DateTime yearMonth,
+        int totalSalary,
+        int totalDeductedSalary,
+        int totalSideBusiness)
+    {
+        base.ID = id;
+        this.YearMonth = yearMonth;
+        this.TotalSalary = totalSalary;
+        this.TotalDeducetedSalary = totalDeductedSalary;
+        this.TotalSideBusiness = totalSideBusiness;
+    }
 
     /// <summary> 月 </summary>
-    [Column("YearMonth")]
-    [JPColumn("年月", false)]
-    public DateTime YearMonth => yearMonth;
+    [ColumnName("YearMonth", "年月", false)]
+    public DateTime YearMonth { get; }
 
     /// <summary> 支給額計 </summary>
-    [Column("TotalSalary")]
-    [JPColumn("支給額計", true)]
-    public int TotalSalary => totalSalary;
+    [ColumnName("TotalSalary", "支給額計")]
+    public int TotalSalary { get; }
 
     /// <summary> 差引支給額 </summary>
-    [Column("TotalDeductedSalary")]
-    [JPColumn("差引支給額", true)]
-    public int TotalDeducetedSalary => totalDeductedSalary;
+    [ColumnName("TotalDeductedSalary", "差引支給額")]
+    public int TotalDeducetedSalary { get; }
 
     /// <summary> 副業額 </summary>
-    [Column("TotalSideBusiness")]
-    [JPColumn("副業額", true)]
-    public int TotalSideBusiness => totalSideBusiness;
+    [ColumnName("TotalSideBusiness", "副業額")]
+    public int TotalSideBusiness { get; }
 }

@@ -3,119 +3,102 @@
 /// <summary>
 /// Entity - 手当有無
 /// </summary>
-/// <param name="id">皆勤手当</param>
-/// <param name="perfectAttendance">皆勤手当</param>
-/// <param name="education">教育手当</param>
-/// <param name="electricity">在宅手当</param>
-/// <param name="certification">資格手当</param>
-/// <param name="overtime">時間外手当</param>
-/// <param name="travel">出張手当</param>
-/// <param name="housing">住宅手当</param>
-/// <param name="food">食事手当</param>
-/// <param name="lateNight">深夜手当</param>
-/// <param name="area">地域手当</param>
-/// <param name="commution">通勤手当</param>
-/// <param name="prepaidRetirement">前払退職金</param>
-/// <param name="dependency">扶養手当</param>
-/// <param name="executive">役職手当</param>
-/// <param name="special">特別手当</param>
-[Table("Allowance")]
-[JPTable("手当有無")]
-public sealed record class AllowanceExistenceEntity(
-    int id,
-    bool perfectAttendance,
-    bool education,
-    bool electricity,
-    bool certification,
-    bool overtime,
-    bool travel,
-    bool housing,
-    bool food,
-    bool lateNight,
-    bool area,
-    bool commution,
-    bool prepaidRetirement,
-    bool dependency,
-    bool executive,
-    bool special) : ITableEntity
+[TableName("Allowance", "手当有無")]
+public sealed record class AllowanceExistenceEntity : ColumnBase, IEntity
 {
-    /// <summary> 皆勤手当 </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID => id;
+    public AllowanceExistenceEntity(
+        int id,
+        bool perfectAttendance,
+        bool education,
+        bool electricity,
+        bool certification,
+        bool overtime,
+        bool travel,
+        bool housing,
+        bool food,
+        bool lateNight,
+        bool area,
+        bool commution,
+        bool prepaidRetirement,
+        bool dependency,
+        bool executive,
+        bool special)
+    {
+        base.ID = id;
+        this.PerfectAttendance = new AlternativeValue(perfectAttendance);
+        this.Education = new AlternativeValue(education);
+        this.Electricity = new AlternativeValue(electricity);
+        this.Certification = new AlternativeValue(certification);
+        this.Overtime = new AlternativeValue(overtime);
+        this.Travel = new AlternativeValue(travel);
+        this.Housing = new AlternativeValue(housing);
+        this.Food = new AlternativeValue(food);
+        this.LateNight = new AlternativeValue(lateNight);
+        this.Area = new AlternativeValue(area);
+        this.Commution = new AlternativeValue(commution);
+        this.PrepaidRetirement = new AlternativeValue(prepaidRetirement);
+        this.Dependency = new AlternativeValue(dependency);
+        this.Executive = new AlternativeValue(executive);
+        this.Special = new AlternativeValue(special);
+    }
 
     /// <summary> 皆勤手当 </summary>
-    [Column("PerfectAttendance")]
-    [JPColumn("皆勤手当", true)]
-    public AlternativeValue PerfectAttendance => new AlternativeValue(perfectAttendance);
+    [ColumnName("PerfectAttendance", "皆勤手当")]
+    public AlternativeValue PerfectAttendance { get; }
 
     /// <summary> 教育手当 </summary>
-    [Column("Education")]
-    [JPColumn("教育手当", true)]
-    public AlternativeValue Education => new AlternativeValue(education);
+    [ColumnName("Education", "教育手当")]
+    public AlternativeValue Education { get; }
 
     /// <summary> 在宅手当 </summary>
-    [Column("Electricity")]
-    [JPColumn("在宅手当", true)]
-    public AlternativeValue Electricity => new AlternativeValue(electricity);
+    [ColumnName("Electricity", "在宅手当")]
+    public AlternativeValue Electricity { get; }
 
     /// <summary> 資格手当 </summary>
-    [Column("Certification")]
-    [JPColumn("資格手当", true)]
-    public AlternativeValue Certification => new AlternativeValue(certification);
+    [ColumnName("Certification", "資格手当")]
+    public AlternativeValue Certification { get; }
 
     /// <summary> 時間外手当 </summary>
-    [Column("Overtime")]
-    [JPColumn("時間外手当", true)]
-    public AlternativeValue Overtime => new AlternativeValue(overtime);
+    [ColumnName("Overtime", "時間外手当")]
+    public AlternativeValue Overtime { get; }
 
     /// <summary> 出張手当 </summary>
-    [Column("Travel")]
-    [JPColumn("出張手当", true)]
-    public AlternativeValue Travel => new AlternativeValue(travel);
+    [ColumnName("Travel", "出張手当")]
+    public AlternativeValue Travel { get; }
 
     /// <summary> 住宅手当 </summary>
-    [Column("Housing")]
-    [JPColumn("住宅手当", true)]
-    public AlternativeValue Housing => new AlternativeValue(housing);
+    [ColumnName("Housing", "住宅手当")]
+    public AlternativeValue Housing { get; }
 
     /// <summary> 食事手当 </summary>
-    [Column("Food")]
-    [JPColumn("食事手当", true)]
-    public AlternativeValue Food => new AlternativeValue(food);
+    [ColumnName("Food", "食事手当")]
+    public AlternativeValue Food { get; }
 
     /// <summary> 深夜手当 </summary>
-    [Column("LateNight")]
-    [JPColumn("深夜手当", true)]
-    public AlternativeValue LateNight => new AlternativeValue(lateNight);
+    [ColumnName("LateNight", "深夜手当")]
+    public AlternativeValue LateNight { get; }
 
     /// <summary> 地域手当 </summary>
-    [Column("Area")]
-    [JPColumn("地域手当", true)]
-    public AlternativeValue Area => new AlternativeValue(area);
+    [ColumnName("Area", "地域手当")]
+    public AlternativeValue Area { get; }
 
     /// <summary> 通勤手当 </summary>
-    [Column("Commution")]
-    [JPColumn("通勤手当", true)]
-    public AlternativeValue Commution => new AlternativeValue(commution);
+    [ColumnName("Commution", "通勤手当")]
+    public AlternativeValue Commution { get; }
 
     /// <summary> 前払退職金 </summary>
-    [Column("PrepaidRetirement")]
-    [JPColumn("前払退職金", true)]
-    public AlternativeValue PrepaidRetirement => new AlternativeValue(prepaidRetirement);
+    [ColumnName("PrepaidRetirement", "前払退職金")]
+    public AlternativeValue PrepaidRetirement { get; }
 
     /// <summary> 扶養手当 </summary>
-    [Column("Dependency")]
-    [JPColumn("扶養手当", true)]
-    public AlternativeValue Dependency => new AlternativeValue(dependency);
+    [ColumnName("Dependency", "扶養手当")]
+    public AlternativeValue Dependency { get; }
 
     /// <summary> 役職手当 </summary>
-    [Column("Executive")]
-    [JPColumn("役職手当", true)]
-    public AlternativeValue Executive => new AlternativeValue(executive);
+    [ColumnName("Executive", "役職手当")]
+    public AlternativeValue Executive { get; }
 
     /// <summary> 特別手当 </summary>
-    [Column("Special")]
-    [JPColumn("特別手当", true)]
-    public AlternativeValue Special => new AlternativeValue(special);
+    [ColumnName("Special", "特別手当")]
+    public AlternativeValue Special { get; }
 }

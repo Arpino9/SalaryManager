@@ -3,61 +3,44 @@
 /// <summary>
 /// Entity - 就業場所
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="dispatchingCompany">派遣元会社</param>
-/// <param name="dispatchedCompany"></param>
-/// <param name="workingPlace"></param>
-/// <param name="workingAddress"></param>
-/// <param name="workingStart"></param>
-/// <param name="workingEnd"></param>
-/// <param name="isWaiting"></param>
-/// <param name="isWorking"></param>
-/// <param name="workingStartTime"></param>
-/// <param name="workingEndTime"></param>
-/// <param name="lunchStartTime"></param>
-/// <param name="lunchEndTime"></param>
-/// <param name="breakStartTime"></param>
-/// <param name="breakEndTime"></param>
-/// <param name="remarks"></param>
-public sealed record class WorkingPlaceEntity(
-    int id,
-    string dispatchingCompany,
-    string dispatchedCompany,
-    string workingPlace,
-    string workingAddress,
-    DateOnly workingStart,
-    DateOnly workingEnd,
-    bool isWaiting,
-    bool isWorking,
-    TimeOnly workingStartTime,
-    TimeOnly workingEndTime,
-    TimeOnly lunchStartTime,
-    TimeOnly lunchEndTime,
-    TimeOnly breakStartTime,
-    TimeOnly breakEndTime,
-    string remarks) : ITableEntity
+[TableName("WorkingPlace", "就業場所")]
+public sealed record class WorkingPlaceEntity : ColumnBase, IEntity
 {
-    /// <summary>
-    /// Constructor
-    /// </summary>
-    /// <param name="id">ID</param>
-    /// <param name="dispatchingCompany">派遣元会社</param>
-    /// <param name="workingCompanyAddress">住所</param>
-    /// <param name="WorkingPlace">就業先名</param>
-    /// <param name="workingCompanyAddress">就業先住所</param>
-    /// <param name="working_Start_Hour">労働 - 開始 - 時</param>
-    /// <param name="working_Start_Minute">労働 - 開始 - 分</param>
-    /// <param name="working_End_Hour">労働 - 終了 - 時</param>
-    /// <param name="working_End_Minute">労働 - 終了 - 分</param>
-    /// <param name="lunch_Start_Hour">昼休憩 - 開始 - 時</param>
-    /// <param name="lunch_Start_Minute">昼休憩 - 開始 - 分</param>
-    /// <param name="lunch_End_Hour">昼休憩 - 終了 - 時</param>
-    /// <param name="lunch_End_Minute">昼休憩 - 終了 - 分</param>
-    /// <param name="break_Start_Hour">休憩 - 開始 - 時</param>
-    /// <param name="break_Start_Minute">休憩 - 開始 - 分</param>
-    /// <param name="break_End_Hour">休憩 - 終了 - 時</param>
-    /// <param name="break_End_Minute">休憩 - 終了 - 分</param>
-    /// <param name="remarks">備考</param>
+    public WorkingPlaceEntity(
+        int id,
+        string dispatchingCompany,
+        string dispatchedCompany,
+        string workingPlace,
+        string workingAddress,
+        DateOnly workingStart,
+        DateOnly workingEnd,
+        bool isWaiting,
+        bool isWorking,
+        TimeOnly workingStartTime,
+        TimeOnly workingEndTime,
+        TimeOnly lunchStartTime,
+        TimeOnly lunchEndTime,
+        TimeOnly breakStartTime,
+        TimeOnly breakEndTime,
+        string remarks)
+    {
+        base.ID = id;
+        this.DispatchingCompany = new CompanyNameValue(dispatchingCompany);
+        this.DispatchedCompany = new CompanyNameValue(dispatchedCompany);
+        this.WorkingPlace_Name = new CompanyNameValue(workingPlace);
+        this.WorkingPlace_Address = workingAddress;
+        this.WorkingStart = workingStart;
+        this.IsWaiting = isWaiting;
+        this.IsWorking = isWorking;
+        this.workingStartTime = workingStartTime;
+        this.workingEndTime = workingEndTime;
+        this.lunchStartTime = lunchStartTime;
+        this.lunchEndTime = lunchEndTime;
+        this.breakStartTime = breakStartTime;
+        this.breakEndTime = breakEndTime;
+        this.Remarks = remarks;
+    }
+
     public WorkingPlaceEntity(
         int id,
         string dispatchingCompany,
@@ -93,45 +76,44 @@ public sealed record class WorkingPlaceEntity(
         
     }
 
-    /// <summary> ID </summary>
-    [Column("ID")]
-    public int ID => id;
-
     /// <summary> 派遣元会社 </summary>
     [Column("DispatchingCompany")]
-    public CompanyNameValue DispatchingCompany => new CompanyNameValue(dispatchingCompany);
+    public CompanyNameValue DispatchingCompany { get; }
 
     /// <summary> 派遣先会社 </summary>
     [Column("DispatchedCompany")]
-    public CompanyNameValue DispatchedCompany => new CompanyNameValue(dispatchedCompany);
+    public CompanyNameValue DispatchedCompany { get; }
 
     /// <summary> 就業先(名称) </summary>
     [Column("WorkingPlace")]
-    public CompanyNameValue WorkingPlace_Name => new CompanyNameValue(workingPlace);
+    public CompanyNameValue WorkingPlace_Name { get; }
 
     /// <summary> 就業先(住所) </summary>
     [Column("WorkingAddress")]
-    public string WorkingPlace_Address => workingAddress;
+    public string WorkingPlace_Address { get; }
 
     /// <summary> 勤務開始 </summary>
     [Column("WorkingStart")]
-    public DateOnly WorkingStart => workingStart;
+    public DateOnly WorkingStart { get; }
 
     /// <summary> 勤務終了 </summary>
     [Column("WorkingEnd")]
-    public DateOnly WorkingEnd => this.IsWorking ? DateUtils.Today : workingEnd;
+    public DateOnly WorkingEnd => this.IsWorking ? DateUtils.Today : WorkingEnd;
 
     /// <summary> 待機中か </summary>
     [Column("IsWaiting")]
-    public bool IsWaiting => isWaiting;
+    public bool IsWaiting { get; }
 
     /// <summary> 就業中か </summary>
     [Column("IsWorking")]
-    public bool IsWorking => isWorking;
+    public bool IsWorking { get; }
 
     /// <summary> 備考 </summary>
     [Column("Remarks")]
-    public string Remarks => remarks;
+    public string Remarks { get; }
+
+    private readonly TimeOnly workingStartTime;
+    private readonly TimeOnly workingEndTime;
 
     /// <summary> 労働時間 </summary>
     /// <remarks> (始業時刻, 終業時刻) </remarks>
@@ -139,11 +121,17 @@ public sealed record class WorkingPlaceEntity(
         (new TimeSpan(workingStartTime.Hour, workingStartTime.Minute, 0),
          new TimeSpan(workingEndTime.Hour,   workingEndTime.Minute, 0));
 
+    private readonly TimeOnly lunchStartTime;
+    private readonly TimeOnly lunchEndTime;
+
     /// <summary> 昼休憩 </summary>
     /// <remarks> (開始時刻, 終了時刻) </remarks>
     public (TimeSpan Start, TimeSpan End) LunchTime => 
         (new TimeSpan(lunchStartTime.Hour, lunchStartTime.Minute, 0),
          new TimeSpan(lunchEndTime.Hour,   lunchEndTime.Minute, 0));
+
+    private readonly TimeOnly breakStartTime;
+    private readonly TimeOnly breakEndTime;
 
     /// <summary> 休憩 </summary>
     /// <remarks> (開始時刻, 終了時刻) </remarks>

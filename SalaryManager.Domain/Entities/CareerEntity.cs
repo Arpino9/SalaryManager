@@ -3,63 +3,54 @@
 /// <summary>
 /// Entity - 職歴
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="workingStatus">雇用形態</param>
-/// <param name="companyName">会社名</param>
-/// <param name="employeeNumber">社員番号</param>
-/// <param name="workingStartDate">勤務開始日</param>
-/// <param name="workingEndDate">勤務終了日</param>
-/// <param name="allowanceExistence">手当</param>
-/// <param name="remarks">備考</param>
-[Table("Career")]
-[JPTable("職歴")]
-public sealed record class CareerEntity(
-    int id,
-    string workingStatus,
-    string companyName,
-    string employeeNumber,
-    DateTime workingStartDate,
-    DateTime workingEndDate,
-    AllowanceExistenceEntity allowanceExistence,
-    string remarks) : ITableEntity
+[TableName("Career", "職歴")]
+public sealed record class CareerEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID => id;
+    public CareerEntity(
+        int id,
+        string workingStatus,
+        string companyName,
+        string employeeNumber,
+        DateTime workingStartDate,
+        DateTime workingEndDate,
+        AllowanceExistenceEntity allowanceExistence,
+        string remarks)
+    {
+        base.ID = id;
+        this.WorkingStatus = workingStatus;
+        this.CompanyName = new CompanyNameValue(companyName);
+        this.EmployeeNumber = employeeNumber;
+        this.WorkingStartDate = new WorkingDateValue(workingStartDate);
+        this.WorkingEndDate = new WorkingDateValue(workingEndDate);
+        this.AllowanceExistence = allowanceExistence;
+        this.Remarks = remarks;
+    }
 
     /// <summary> 雇用形態 </summary>
-    [Column("WorkingStatus")]
-    [JPColumn("雇用形態", true)]
-    public string WorkingStatus => workingStatus;
+    [ColumnName("WorkingStatus", "雇用形態")]
+    public string WorkingStatus { get; }
 
     /// <summary> 会社名 </summary>
-    [Column("CompanyName")]
-    [JPColumn("会社名", true)]
-    public CompanyNameValue CompanyName => new CompanyNameValue(companyName);
+    [ColumnName("CompanyName", "会社名")]
+    public CompanyNameValue CompanyName { get; }
 
     /// <summary> 社員番号 </summary>
-    [Column("EmployeeNumber")]
-    [JPColumn("社員番号", true)]
-    public string EmployeeNumber => employeeNumber;
+    [ColumnName("EmployeeNumber", "社員番号")]
+    public string EmployeeNumber { get; }
 
     /// <summary> 勤務開始日 </summary>
-    [Column("WorkingStartDate")]
-    [JPColumn("勤務開始日", true)]
-    public WorkingDateValue WorkingStartDate => new WorkingDateValue(workingStartDate);
+    [ColumnName("WorkingStartDate", "勤務開始日")]
+    public WorkingDateValue WorkingStartDate { get; }
 
     /// <summary> 勤務終了日 </summary>
-    [Column("WorkingEndDate")]
-    [JPColumn("勤務終了日", true)]
-    public WorkingDateValue WorkingEndDate => new WorkingDateValue(workingEndDate);
+    [ColumnName("WorkingEndDate", "勤務終了日")]
+    public WorkingDateValue WorkingEndDate { get; }
 
     /// <summary> 手当 </summary>
-    [Column("AllowanceExistence")]
-    [JPColumn("手当", true)]
-    public AllowanceExistenceEntity AllowanceExistence => allowanceExistence;
+    [ColumnName("AllowanceExistence", "手当")]
+    public AllowanceExistenceEntity AllowanceExistence { get; }
 
     /// <summary> 備考 </summary>
-    [Column("Remarks")]
-    [JPColumn("備考", true)]
-    public string Remarks => remarks;
+    [ColumnName("Remarks", "備考")]
+    public string Remarks { get; }
 }

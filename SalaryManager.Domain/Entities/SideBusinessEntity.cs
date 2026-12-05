@@ -3,49 +3,42 @@
 /// <summary>
 /// Entity - 副業
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="yearMonth">年月</param>
-/// <param name="sideBusiness">副業収入</param>
-/// <param name="perquisite">臨時収入</param>
-/// <param name="other">その他</param>
-/// <param name="remarks">備考</param>
-[Table("SideBusiness")]
-[JPTable("副業")]
-public sealed record class SideBusinessEntity(
-    int id,
-    DateOnly yearMonth,
-    double sideBusiness,
-    double perquisite,
-    double other,
-    string remarks) : ITableEntity
+[TableName("SideBusiness", "副業")]
+public sealed record class SideBusinessEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", true)]
-    public int ID => id;
+    public SideBusinessEntity(
+        int id,
+        DateOnly yearMonth,
+        double sideBusiness,
+        double perquisite,
+        double other,
+        string remarks)
+    {
+        base.ID = id;
+        this.YearMonth = yearMonth;
+        this.SideBusiness = sideBusiness;
+        this.Perquisite = perquisite;
+        this.Others = other;
+        this.Remarks = remarks;
+    }
 
     /// <summary> 年月 </summary>
-    [Column("YearMonth")]
-    [JPColumn("年月", true)]
-    public DateOnly YearMonth => yearMonth;
+    [ColumnName("YearMonth", "年月", false)]
+    public DateOnly YearMonth { get; }
 
     /// <summary> 副業収入 </summary>
-    [Column("SideBusiness")]
-    [JPColumn("副業収入", true)]
-    public double SideBusiness => sideBusiness;
+    [ColumnName("SideBusiness", "副業収入")]
+    public double SideBusiness { get; }
 
     /// <summary> 臨時収入 </summary>
-    [Column("Perquisite")]
-    [JPColumn("臨時収入", true)]
-    public double Perquisite => perquisite;
+    [ColumnName("Perquisite", "臨時収入")]
+    public double Perquisite { get; }
 
     /// <summary> その他 </summary>
-    [Column("Other")]
-    [JPColumn("その他", true)]
-    public double Others => other;
+    [ColumnName("Other", "その他")]
+    public double Others { get; }
 
     /// <summary> 備考 </summary>
-    [Column("Remarks")]
-    [JPColumn("備考", true)]
-    public string Remarks => remarks;
+    [ColumnName("Remarks", "備考")]
+    public string Remarks { get; }
 }

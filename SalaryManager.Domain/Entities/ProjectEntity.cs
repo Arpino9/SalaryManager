@@ -3,168 +3,144 @@
 /// <summary>
 /// Entity - プロジェクト
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="companyName">会社名</param>
-/// <param name="projectName">プロジェクト名</param>
-/// <param name="startDate">開始日</param>
-/// <param name="endDate">終了日</param>
-/// <param name="systemName">システム名</param>
-/// <param name="language">言語</param>
-/// <param name="database">データベース</param>
-/// <param name="developmenSupportingTool">開発支援ツール</param>
-/// <param name="otherTools">その他のツール</param>
-/// <param name="role">役割</param>
-/// <param name="member">メンバー</param>
-/// <param name="assignedPhrase_RequireDefinition">要件定義担当</param>
-/// <param name="assignedPhrase_BasicDesign">基本設計担当</param>
-/// <param name="assignedPhrase_DetailDesign">詳細設計担当</param>
-/// <param name="assignedPhrase_Development">開発担当</param>
-/// <param name="assignedPhrase_UnitTest">単体テスト担当</param>
-/// <param name="assignedPhrase_IntegrationTest">統合テスト担当</param>
-/// <param name="assignedPhrase_SystemTest">システムテスト担当</param>
-/// <param name="assignedPhrase_OperationTest">運用テスト担当</param>
-/// <param name="assignedPhrase_Other">その他</param>
-/// <param name="contents">内容</param>
-/// <param name="remarks">備考</param>
-[Table("Project")]
-[JPTable("プロジェクト")]
-public sealed record class ProjectEntity(
-    int id,
-    string companyName,
-    string projectName,
-    DateTime startDate,
-    DateTime endDate,
-    string systemName,
-    string language,
-    string database,
-    string developmenSupportingTool,
-    string otherTools,
-    string role,
-    string member,
-    bool assignedPhrase_RequireDefinition,
-    bool assignedPhrase_BasicDesign,
-    bool assignedPhrase_DetailDesign,
-    bool assignedPhrase_Development,
-    bool assignedPhrase_UnitTest,
-    bool assignedPhrase_IntegrationTest,
-    bool assignedPhrase_SystemTest,
-    bool assignedPhrase_OperationTest,
-    bool assignedPhrase_Other,
-    string contents,
-    string remarks) : ITableEntity
+[TableName("Project", "プロジェクト")]
+public sealed record class ProjectEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID => id;
-    
+    public ProjectEntity(
+        int id,
+        string companyName,
+        string projectName,
+        DateTime startDate,
+        DateTime endDate,
+        string systemName,
+        string language,
+        string database,
+        string developmenSupportingTool,
+        string otherTools,
+        string role,
+        string member,
+        bool assignedPhrase_RequireDefinition,
+        bool assignedPhrase_BasicDesign,
+        bool assignedPhrase_DetailDesign,
+        bool assignedPhrase_Development,
+        bool assignedPhrase_UnitTest,
+        bool assignedPhrase_IntegrationTest,
+        bool assignedPhrase_SystemTest,
+        bool assignedPhrase_OperationTest,
+        bool assignedPhrase_Other,
+        string contents,
+        string remarks)
+    {
+        base.ID = id;
+        this.CompanyName = companyName;
+        this.ProjectName = projectName;
+        this.StartDate = new WorkingDateValue(startDate);
+        this.EndDate = new WorkingDateValue(endDate);
+        this.SystemName = systemName;
+        this.Language = language;
+        this.Database = database;
+        this.DevelopmentSupportingTool = developmenSupportingTool;
+        this.OtherTools = otherTools;
+        this.Role = role;
+        this.Member = member;
+        this.AssignedPhrase_RequireDefinition = new AlternativeValue(assignedPhrase_RequireDefinition);
+        this.AssignedPhrase_BasicDesign = new AlternativeValue(assignedPhrase_BasicDesign);
+        this.AssignedPhrase_DetailDesign = new AlternativeValue(assignedPhrase_DetailDesign);
+        this.AssignedPhrase_Development = new AlternativeValue(assignedPhrase_Development);
+        this.AssignedPhrase_UnitTest = new AlternativeValue(assignedPhrase_UnitTest);
+        this.AssignedPhrase_IntegrationTest = new AlternativeValue(assignedPhrase_IntegrationTest);
+        this.AssignedPhrase_SystemTest = new AlternativeValue(assignedPhrase_SystemTest);
+        this.AssignedPhrase_OperationTest = new AlternativeValue(assignedPhrase_OperationTest);
+        this.AssignedPhrase_Other = new AlternativeValue(assignedPhrase_Other);
+        this.Contents = contents;
+        this.Remarks = remarks;
+    }
+
     /// <summary> 会社名 </summary>
-    [Column("CompanyName")]
-    [JPColumn("会社名", true)]
-    public string CompanyName => companyName;
+    [ColumnName("CompanyName", "会社名")]
+    public string CompanyName { get; }
     
     /// <summary> プロジェクト名 </summary>
-    [Column("ProjectName")]
-    [JPColumn("プロジェクト名", true)]
-    public string ProjectName => projectName;
+    [ColumnName("ProjectName", "プロジェクト名")]
+    public string ProjectName { get; }
 
     /// <summary> 開始日 </summary>
-    [Column("StartDate")]
-    [JPColumn("開始日", true)]
-    public WorkingDateValue StartDate => new WorkingDateValue(startDate);
-    
+    [ColumnName("StartDate", "開始日")]
+    public WorkingDateValue StartDate { get; }
+
     /// <summary> 終了日 </summary>
-    [Column("EndDate")]
-    [JPColumn("終了日", true)]
-    public WorkingDateValue EndDate => new WorkingDateValue(endDate);
-    
+    [ColumnName("EndDate", "終了日")]
+    public WorkingDateValue EndDate { get; }
+
     /// <summary> システム名 </summary>
-    [Column("SystemName")]
-    [JPColumn("システム名", true)]
-    public string SystemName => systemName;
-    
+    [ColumnName("SystemName", "システム名")]
+    public string SystemName { get; }
+
     /// <summary> 言語 </summary>
-    [Column("Language")]
-    [JPColumn("言語", true)]
-    public string Language => language;
-    
+    [ColumnName("Language", "言語")]
+    public string Language { get; }
+
     /// <summary> データベース </summary>
-    [Column("Database")]
-    [JPColumn("データベース", true)]
-    public string Database => database;
+    [ColumnName("Database", "データベース")]
+    public string Database { get; }
 
     /// <summary> 開発支援ツール </summary>
-    [Column("DevelopmentSupportingTool")]
-    [JPColumn("開発支援ツール", true)]
-    public string DevelopmentSupportingTool => developmenSupportingTool;
-    
+    [ColumnName("DevelopmentSupportingTool", "開発支援ツール")]
+    public string DevelopmentSupportingTool { get; }
+
     /// <summary> その他ツール </summary>
-    [Column("OtherTools")]
-    [JPColumn("その他ツール", true)]
-    public string OtherTools => otherTools;
-    
+    [ColumnName("OtherTools", "その他ツール")]
+    public string OtherTools { get; }
+
     /// <summary> 役割 </summary>
-    [Column("Role")]
-    [JPColumn("役割", true)]
-    public string Role => role;
+    [ColumnName("Role", "役割")]
+    public string Role { get; }
 
     /// <summary> メンバー </summary>
-    [Column("Member")]
-    [JPColumn("メンバ", true)]
-    public string Member => member;
+    [ColumnName("Member", "メンバ")]
+    public string Member { get; }
 
     /// <summary> 担当工程 - 要件定義 </summary>
-    [Column("AssignedPhrase_RequireDefinition")]
-    [JPColumn("担当工程 - 要件定義", true)]
-    public AlternativeValue AssignedPhrase_RequireDefinition => new AlternativeValue(assignedPhrase_RequireDefinition);
+    [ColumnName("AssignedPhrase_RequireDefinition", "担当工程 - 要件定義")]
+    public AlternativeValue AssignedPhrase_RequireDefinition { get; }
 
     /// <summary> 担当工程 - 基本設計 </summary>
-    [Column("AssignedPhrase_BasicDesign")]
-    [JPColumn("担当工程 - 基本設計", true)]
-    public AlternativeValue AssignedPhrase_BasicDesign => new AlternativeValue(assignedPhrase_BasicDesign);
+    [ColumnName("AssignedPhrase_BasicDesign", "担当工程 - 基本設計")]
+    public AlternativeValue AssignedPhrase_BasicDesign { get; }
 
     /// <summary> 担当工程 - 詳細設計 </summary>
-    [Column("AssignedPhrase_DetailDesign")]
-    [JPColumn("担当工程 - 詳細設計", true)]
-    public AlternativeValue AssignedPhrase_DetailDesign => new AlternativeValue(assignedPhrase_DetailDesign);
+    [ColumnName("AssignedPhrase_DetailDesign", "担当工程 - 詳細設計")]
+    public AlternativeValue AssignedPhrase_DetailDesign { get; }
 
     /// <summary> 担当工程 - 開発 </summary>
-    [Column("AssignedPhrase_Development")]
-    [JPColumn("担当工程 - 開発", true)]
-    public AlternativeValue AssignedPhrase_Development => new AlternativeValue(assignedPhrase_Development);
+    [ColumnName("AssignedPhrase_Development", "担当工程 - 開発")]
+    public AlternativeValue AssignedPhrase_Development { get; }
 
     /// <summary> 担当工程 - 単体テスト </summary>
-    [Column("AssignedPhrase_UnitTest")]
-    [JPColumn("担当工程 - 単体テスト", true)]
-    public AlternativeValue AssignedPhrase_UnitTest => new AlternativeValue(assignedPhrase_UnitTest);
+    [ColumnName("AssignedPhrase_UnitTest", "担当工程 - 単体テスト")]
+    public AlternativeValue AssignedPhrase_UnitTest { get; }
 
     /// <summary> 担当工程 - 統合テスト </summary>
-    [Column("AssignedPhrase_IntegrationTest")]
-    [JPColumn("担当工程 - 統合テスト", true)]
-    public AlternativeValue AssignedPhrase_IntegrationTest => new AlternativeValue(assignedPhrase_IntegrationTest);
+    [ColumnName("AssignedPhrase_IntegrationTest", "担当工程 - 統合テスト")]
+    public AlternativeValue AssignedPhrase_IntegrationTest { get; }
 
     /// <summary> 担当工程 - システムテスト </summary>
-    [Column("AssignedPhrase_SystemTest")]
-    [JPColumn("担当工程 - システムテスト", true)]
-    public AlternativeValue AssignedPhrase_SystemTest => new AlternativeValue(assignedPhrase_SystemTest);
-    
+    [ColumnName("AssignedPhrase_SystemTest", "担当工程 - システムテスト")]
+    public AlternativeValue AssignedPhrase_SystemTest { get; }
+
     /// <summary> 担当工程 - 運用テスト </summary>
-    [Column("AssignedPhrase_OperationTest")]
-    [JPColumn("担当工程 - 運用テスト", true)]
-    public AlternativeValue AssignedPhrase_OperationTest => new AlternativeValue(assignedPhrase_OperationTest);
-    
+    [ColumnName("AssignedPhrase_OperationTest", "担当工程 - 運用テスト")]
+    public AlternativeValue AssignedPhrase_OperationTest { get; }
+
     /// <summary> 担当工程 - その他 </summary>
-    [Column("AssignedPhrase_Other")]
-    [JPColumn("担当工程 - その他", true)]
-    public AlternativeValue AssignedPhrase_Other => new AlternativeValue(assignedPhrase_Other);
+    [ColumnName("AssignedPhrase_Other", "担当工程 - その他")]
+    public AlternativeValue AssignedPhrase_Other { get; }
 
     /// <summary> 業務内容 </summary>
-    [Column("Contents")]
-    [JPColumn("業務内容", true)]
-    public string Contents => contents;
-    
+    [ColumnName("Contents", "業務内容")]
+    public string Contents { get; }
+
     /// <summary> 備考 </summary>
-    [Column("Remarks")]
-    [JPColumn("備考", true)]
-    public string Remarks => remarks;
+    [ColumnName("Remarks", "備考")]
+    public string Remarks { get; }
 }

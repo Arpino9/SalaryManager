@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace SalaryManager.Domain.Entities;
+﻿namespace SalaryManager.Domain.Entities;
 
 /// <summary>
 /// Interface - Entity

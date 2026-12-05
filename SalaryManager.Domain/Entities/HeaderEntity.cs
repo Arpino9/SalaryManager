@@ -3,42 +3,36 @@
 /// <summary>
 /// Entity - ヘッダ
 /// </summary>
-/// <param name="id">ID</param>
-/// <param name="yearMonth">年月</param>
-/// <param name="isDefault">デフォルト設定か</param>
-/// <param name="createDate">作成日</param>
-/// <param name="upDateDate">更新日</param>
-[Table("YearMonth")]
-[JPTable("ヘッダ")]
-public sealed record class HeaderEntity(
-    int id,
-    DateOnly yearMonth,
-    bool isDefault,
-    DateTime createDate,
-    DateTime upDateDate) : ITableEntity
+[TableName("Header", "ヘッダ")]
+public sealed record class HeaderEntity : ColumnBase, IEntity
 {
-    /// <summary> ID </summary>
-    [Column("ID")]
-    [JPColumn("ID", false)]
-    public int ID { get; set; } = id;
+    public HeaderEntity(
+        int id,
+        DateOnly yearMonth,
+        bool isDefault,
+        DateTime createDate,
+        DateTime upDateDate)
+    {
+        base.ID = id;
+        this.YearMonth = yearMonth;
+        this.IsDefault = isDefault;
+        this.CreateDate = createDate;
+        this.UpdateDate = upDateDate;
+    }
 
     /// <summary> 年月 </summary>
-    [Column("YearMonth")]
-    [JPColumn("年月", true)]
-    public DateOnly YearMonth { get; set; } = yearMonth;
+    [ColumnName("YearMonth", "年月", true)]
+    public DateOnly YearMonth { get; }
 
     /// <summary> デフォルト設定か </summary>
-    [Column("IsDefault")]
-    [JPColumn("デフォルト設定か", true)]
-    public bool IsDefault { get; set; } = isDefault;
+    [ColumnName("IsDefault", "デフォルト設定か", true)]
+    public bool IsDefault { get; }
 
     /// <summary> 作成日 </summary>
-    [Column("CreateDate")]
-    [JPColumn("作成日", false)]
-    public DateTime CreateDate => createDate;
+    [ColumnName("CreateDate", "作成日", false)]
+    public DateTime CreateDate { get; }
 
     /// <summary> 更新日 </summary>
-    [Column("UpdateDate")]
-    [JPColumn("更新日", false)]
-    public DateTime UpdateDate => upDateDate;
+    [ColumnName("UpdateDate", "更新日", false)]
+    public DateTime UpdateDate { get; }
 }
