@@ -1,6 +1,7 @@
 using Azure.Identity;
 using Azure.Storage.Blobs;
 using Microsoft.Data.Sqlite;
+using SalaryManager.Domain.Entities;
 
 namespace SalaryManager.Web.Data;
 
@@ -80,8 +81,8 @@ public static class PayslipDatabase
             throw new InvalidDataException("取得したSQLiteの整合性チェックに失敗しました。");
         foreach (var (table, columns) in new[]
         {
-            ("Allowance", PayslipRepository.AllowanceColumns),
-            ("Deduction", PayslipRepository.DeductionColumns)
+            ("Allowance", AllowanceValueEntity.ValueColumns),
+            ("Deduction", DeductionEntity.ValueColumns)
         })
         {
             command.CommandText = $"SELECT YearMonth, Remarks, {string.Join(',', columns)} FROM {table} LIMIT 0";
