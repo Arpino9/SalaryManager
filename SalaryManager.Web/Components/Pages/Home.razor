@@ -1,0 +1,75 @@
+@page "/"
+@using System.Globalization
+@using SalaryManager.Web.Data
+@inject PayslipRepository Repository
+@inject PayslipSource Source
+@inject ILogger<Home> Logger
+@inject IWebHostEnvironment Environment
+<PageTitle>給与明細 | SalaryManager</PageTitle>
+<h1>給与明細</h1>
+<p>年月を選んで給与明細を確認できます。</p>
+<aside class="notice source" aria-label="表示データの参照先">
+@if (Source.IsDemoData)
+{
+    <strong>検証用の架空データを表示しています</strong>
+    <p>実際の給与明細とは異なります。WPFと比較する場合は、同じDBと同じ対象年月を指定してください。</p>
+}
+else
+{
+    <strong>指定されたSQLiteを表示しています（読み取り専用）</strong>
+}
+@if (Environment.IsDevelopment())
+{
+    <div>参照DB：<span class="database-path">@Source.DatabasePath</span></div>
+}
+</aside>
+<form action="/" method="get">
+<label for="month">対象年月</label>
+<input id="month" name="month" type="month" value="@SelectedMonth" required />
+<button type="submit">表示する</button>
+</form>
+@if (error is not null) { <p role="alert" class="notice">@error</p> }
+else if (slip is null) { <p role="status" class="notice">@SelectedMonth の給与明細はありません。</p> }
+else
+{
+<h2>@SelectedMonth の明細</h2>
+<section class="summary" aria-label="合計額">
+<div>支給合計<strong>@Yen(slip.TotalSalary)</strong></div>
+<div>控除合計<strong>@Yen(slip.TotalDeduct)</strong></div>
+<div class="net">差引支給額<strong>@Yen(slip.NetSalary)</strong></div>
+</section>
+<div class="details">
+<section><h2>支給内訳</h2><dl>
+@foreach (var item in slip.Allowances) { <div><dt>@item.Label</dt><dd>@Yen(item.Amount)</dd></div> }
+</dl></section>
+<section><h2>控除内訳</h2><dl>
+@foreach (var item in slip.Deductions) { <div><dt>@item.Label</dt><dd>@Yen(item.Amount)</dd></div> }
+</dl></section>
+</div>
+<section><h2>備考</h2><p class="remarks">@slip.Remarks</p></section>
+}
+@code {
+[SupplyParameterFromQuery(Name="month")] public string? Month { get; set; }
+private string SelectedMonth = "";
+private Payslip? slip;
+private string? error;
+private static string Yen(double value) => value.ToString("N0", CultureInfo.GetCultureInfo("ja-JP")) + " 円";
+protected override void OnParametersSet()
+{
+    slip = null; error = null;
+    SelectedMonth = Month ?? TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "Asia/Tokyo").ToString("yyyy-MM");
+    if (!DateOnly.TryParseExact(SelectedMonth+"-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+    { error = "年月を正しく指定してください。"; return; }
+    try { slip = Repository.Get(date); }
+    catch (System.FormatException ex)
+    {
+        Logger.LogError(ex, "給与明細の金額形式を読み取れませんでした。");
+        error = "給与明細の金額形式を読み取れませんでした。DB内の金額データを確認してください。";
+    }
+    catch (Exception ex) when (ex is Microsoft.Data.Sqlite.SqliteException or InvalidOperationException or System.FormatException)
+    {
+        Logger.LogError(ex, "給与明細の取得に失敗しました。");
+        error = "給与明細を読み込めませんでした。SQLiteのパスとファイルを確認してください。";
+    }
+}
+}

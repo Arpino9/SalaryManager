@@ -27,7 +27,7 @@ public abstract class ExceptionBase : Exception
 
 #if DEBUG
 
-        System.Windows.MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
+        ShowMessage(message, title);
 
 #endif
 
@@ -78,14 +78,14 @@ public abstract class ExceptionBase : Exception
             case LogType.Error:
                 if (WriteMode.Equals(1))
                 {
-                    System.Windows.MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowMessage(message, title);
                 }
                 _logger.Error(message); break;
 
             case LogType.Fatal:
                 if (WriteMode.Equals(1))
                 {
-                    System.Windows.MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowMessage(message, title);
                 }
                 _logger.Fatal(message); break;
         }
@@ -113,7 +113,7 @@ public abstract class ExceptionBase : Exception
             case LogType.Error:
                 if (WriteMode.Equals(1))
                 {
-                    System.Windows.MessageBox.Show(ex.ToString(), title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowMessage(ex.ToString(), title);
                 }
                     
                 _logger.Error(title, ex); break;
@@ -121,7 +121,7 @@ public abstract class ExceptionBase : Exception
             case LogType.Fatal:
                 if (WriteMode.Equals(1))
                 {
-                    System.Windows.MessageBox.Show(ex.ToString(), title, MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowMessage(ex.ToString(), title);
                 }
                     
                 _logger.Fatal(title, ex); break;
@@ -129,6 +129,14 @@ public abstract class ExceptionBase : Exception
 
 #endif
 
+    }
+
+    // The Windows build retains its existing dialog behavior. Portable consumers only log.
+    private static void ShowMessage(string message, string title)
+    {
+#if WINDOWS
+        System.Windows.MessageBox.Show(message, title, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+#endif
     }
 
     /// <summary>

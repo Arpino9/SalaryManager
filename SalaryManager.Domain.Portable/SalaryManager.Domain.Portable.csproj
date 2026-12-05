@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Link the original source: attributes and entities remain defined in one place. -->
+    <Compile Include="../SalaryManager.Domain/Attributes/ColumnNameAttribute.cs" Link="Attributes/ColumnNameAttribute.cs" />
+    <Compile Include="../SalaryManager.Domain/Attributes/TableNameAttribute.cs" Link="Attributes/TableNameAttribute.cs" />
+    <Compile Include="../SalaryManager.Domain/Entities/ColumnBase.cs" Link="Entities/ColumnBase.cs" />
+    <Compile Include="../SalaryManager.Domain/Entities/IEntity.cs" Link="Entities/IEntity.cs" />
+    <Compile Include="../SalaryManager.Domain/Entities/AllowanceValueEntity.cs" Link="Entities/AllowanceValueEntity.cs" />
+    <Compile Include="../SalaryManager.Domain/Entities/DeductionEntity.cs" Link="Entities/DeductionEntity.cs" />
+    <Compile Include="../SalaryManager.Domain/ValueObjects/MoneyValue.cs" Link="ValueObjects/MoneyValue.cs" />
+    <Compile Include="../SalaryManager.Domain/Exceptions/ExceptionBase.cs" Link="Exceptions/ExceptionBase.cs" />
+    <Compile Include="../SalaryManager.Domain/Exceptions/FormatException.cs" Link="Exceptions/FormatException.cs" />
+    <Compile Include="../SalaryManager.Domain/Modules/Helpers/DateUtils.cs" Link="Modules/Helpers/DateUtils.cs" />
+    <PackageReference Include="log4net" Version="3.6.0" />
+  </ItemGroup>
+</Project>

@@ -379,3 +379,12 @@ FodyWeavers.xsd
 /SalaryManager.Domain/_SalaryManager.Domain.csproj
 /SalaryManager.Infrastructure/_SalaryManager.Infrastructure.csproj
 /SalaryManager.Infrastructure/Settings.json
+
+# Local payroll databases and Azure deployment credentials
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+azure/*.local.json
+azure/*.local.bicepparam
