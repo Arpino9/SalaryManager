@@ -13,7 +13,7 @@ public record class ColumnBase
     /// カラム取得
     /// </summary>
     /// <returns>カラム</returns>
-    private IEnumerable<ColumnNameAttribute> GetColumns<T>()
+    private static IEnumerable<ColumnNameAttribute> GetColumns<T>()
         => typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance)
                     .Select(property => property.GetCustomAttribute<ColumnNameAttribute>())
                     .OfType<ColumnNameAttribute>()
@@ -23,13 +23,13 @@ public record class ColumnBase
     /// カラム取得
     /// </summary>
     /// <returns>カラム</returns>
-    public IReadOnlyList<string> GetENColumns<T>()
-        => this.GetColumns<T>().Select(attribute => attribute.ENName).ToList();
+    public static IReadOnlyList<string> GetENColumns<T>()
+        => GetColumns<T>().Select(attribute => attribute.ENName).ToList();
 
     /// <summary>
     /// カラム(日本名)取得
     /// </summary>
     /// <returns>カラム(日本名)</returns>
-    public IReadOnlyList<string> GetJPColumns<T>()
-        => this.GetColumns<T>().Select(attribute => attribute.JPName).ToList();
+    public static IReadOnlyList<string> GetJPColumns<T>()
+        => GetColumns<T>().Select(attribute => attribute.JPName).ToList();
 }
