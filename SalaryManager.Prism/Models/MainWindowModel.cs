@@ -30,7 +30,7 @@ public sealed class MainWindowModel : ModelBase<MainWindowViewModel>
     }
 
     /// <summary> ViewModel - メイン画面 </summary>
-    internal override MainWindowViewModel ViewModel { get; set; }
+    public override MainWindowViewModel ViewModel { get; set; }
 
     /// <summary> Repository - Excel書き込み </summary>
     private ExcelWriter ExcelWriter = new ExcelWriter();

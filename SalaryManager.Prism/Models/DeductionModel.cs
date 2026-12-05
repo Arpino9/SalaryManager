@@ -31,13 +31,13 @@ public sealed class DeductionModel : ModelBase<DeductionViewModel>, IParallellyE
     }
 
     /// <summary> ViewModel - 控除額 </summary>
-    internal override DeductionViewModel ViewModel { get; set; }
+    public override DeductionViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - ヘッダ </summary>
     internal HeaderViewModel Header { get; set; }
 
     /// <summary> ViewModel - 支給額 </summary>
-    internal AllowanceModel Allowance { get; set; }
+    public AllowanceModel Allowance { get; set; }
 
     /// <summary> Entity - 控除額 </summary>
     public DeductionEntity Entity { get; set; }
@@ -185,7 +185,7 @@ public sealed class DeductionModel : ModelBase<DeductionViewModel>, IParallellyE
     /// <remarks>
     /// 該当項目の変更時に、支給総計と差引支給額を再計算する。
     /// </remarks>
-    internal void ReCaluculate()
+    public void ReCaluculate()
     {
         if (this.ViewModel is null)
         {

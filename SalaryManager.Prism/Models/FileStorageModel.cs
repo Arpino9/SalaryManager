@@ -33,7 +33,7 @@ public sealed class FileStorageModel : ModelBase<FileStorageViewModel>, IEditabl
     }
 
     /// <summary> ViewModel - 添付ファイル管理 </summary>
-    internal override FileStorageViewModel ViewModel { get; set; }
+    public override FileStorageViewModel ViewModel { get; set; }
 
     /// <summary> PDF変換 </summary>
     private PDFConverter PDFConverter { get; set; } = new PDFConverter();

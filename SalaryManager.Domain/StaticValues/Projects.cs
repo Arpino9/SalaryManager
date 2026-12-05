@@ -44,56 +44,56 @@ public static class Projects
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_RequireDefinition()
-        => _entities.Where(x => x.assignedPhrase_RequireDefinition).ToList();
+        => _entities.Where(x => x.AssignedPhrase_RequireDefinition.Value).ToList();
 
     /// <summary>
     /// 基本設計を担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_BasicDesign()
-        => _entities.Where(x => x.assignedPhrase_BasicDesign).ToList();
+        => _entities.Where(x => x.AssignedPhrase_BasicDesign.Value).ToList();
 
     /// <summary>
     /// 詳細設計を担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_DetailDesign()
-        => _entities.Where(x => x.assignedPhrase_DetailDesign).ToList();
+        => _entities.Where(x => x.AssignedPhrase_DetailDesign.Value).ToList();
 
     /// <summary>
     /// 開発を担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_Development()
-        => _entities.Where(x => x.assignedPhrase_Development).ToList();
+        => _entities.Where(x => x.AssignedPhrase_Development.Value).ToList();
 
     /// <summary>
     /// 単体テストを担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_UnitTest()
-        => _entities.Where(x => x.assignedPhrase_UnitTest).ToList();
+        => _entities.Where(x => x.AssignedPhrase_UnitTest.Value).ToList();
 
     /// <summary>
     /// 結合テストを担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_IntegrationTest()
-        => _entities.Where(x => x.assignedPhrase_IntegrationTest).ToList();
+        => _entities.Where(x => x.AssignedPhrase_IntegrationTest.Value).ToList();
 
     /// <summary>
     /// システムテストを担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_SystemTest()
-        => _entities.Where(x => x.assignedPhrase_SystemTest).ToList();
+        => _entities.Where(x => x.AssignedPhrase_SystemTest.Value).ToList();
 
     /// <summary>
     /// オペレーションテストを担当したプロジェクト一覧を取得
     /// </summary>
     /// <returns>プロジェクト一覧</returns>
     public static IReadOnlyList<ProjectEntity> FetchAssignedPhrase_OperationTest()
-        => _entities.Where(x => x.assignedPhrase_OperationTest).ToList();
+        => _entities.Where(x => x.AssignedPhrase_OperationTest.Value).ToList();
 
     /// <summary>
     /// プロジェクトの合計数を取得

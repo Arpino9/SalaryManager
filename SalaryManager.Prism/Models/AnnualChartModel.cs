@@ -30,10 +30,10 @@ public sealed class AnnualChartModel : ModelBase<AnnualChartViewModel>, IViewabl
     }
 
     /// <summary> ViewModel - ヘッダ </summary>
-    internal HeaderViewModel Header { get; set; }
+    public HeaderViewModel Header { get; set; }
 
     /// <summary> ViewModel - 月収一覧 </summary>
-    internal override AnnualChartViewModel ViewModel { get; set; }
+    public override AnnualChartViewModel ViewModel { get; set; }
 
     /// <summary>
     /// Initialize
@@ -397,7 +397,7 @@ public sealed class AnnualChartModel : ModelBase<AnnualChartViewModel>, IViewabl
     /// <remarks>
     /// 給与明細の保存後に再計算する。
     /// </remarks>
-    internal void Recalculate()
+    public void Recalculate()
     {
         // 支給額計
         this.ViewModel.TotalSalary_Sum_Text = this.ViewModel.January_TotalSalary_Text

@@ -203,7 +203,9 @@ public sealed class Model_Header : ModelBase<ViewModel_Header>, IViewable
 
         if (defaultEntity != null)
         {
-            defaultEntity.IsDefault = false;
+            defaultEntity = new HeaderEntity(defaultEntity.ID, defaultEntity.YearMonth, false, 
+                                             defaultEntity.CreateDate, defaultEntity.UpdateDate);
+
             _repository.Save(defaultEntity);
         }
 

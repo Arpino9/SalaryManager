@@ -32,7 +32,7 @@ public sealed class CareerModel : SalaryManager.Prism.Models.ModelBase<CareerVie
     }
 
     /// <summary> ViewModel - 職歴 </summary>
-    internal override CareerViewModel ViewModel { get; set; }
+    public override CareerViewModel ViewModel { get; set; }
 
     /// <summary>
     /// 初期化
@@ -321,6 +321,7 @@ public sealed class CareerModel : SalaryManager.Prism.Models.ModelBase<CareerVie
         AllowanceExistenceEntity CreateAllowanceExistenceEntity()
         {
             return new AllowanceExistenceEntity(
+                id,
                 this.ViewModel.PerfectAttendanceAllowance_IsChecked,
                 this.ViewModel.EducationAllowance_IsChecked,
                 this.ViewModel.ElectricityAllowance_IsChecked,

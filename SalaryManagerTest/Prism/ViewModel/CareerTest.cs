@@ -45,6 +45,7 @@ public class CareerTest
         string remarks         = "")
     {
         var allowance = new AllowanceExistenceEntity(
+            1,
             perfectAttendance, education, electricity, certification,
             overtime, travel, housing, food, lateNight, area,
             commuting, prepaidRetirement, dependency, executive, special);

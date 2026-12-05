@@ -70,7 +70,7 @@ public class CareerModelTest
         string   remarks               = "テスト備考")
     {
         var allowance = new AllowanceExistenceEntity(
-            perfectAttendance, education, electricity, certification, overtime,
+            id, perfectAttendance, education, electricity, certification, overtime,
             travel, housing, food, lateNight, area, commuting,
             prepaidRetirement, dependency, executive, special);
 

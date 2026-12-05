@@ -29,7 +29,7 @@ public sealed class SideBusinessModel : ModelBase<SideBusinessViewModel>, IParal
         _repository = repository;
     }
 
-    internal override SideBusinessViewModel ViewModel { get; set; }
+    public override SideBusinessViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - ヘッダ </summary>
     internal HeaderViewModel Header { get; set; }

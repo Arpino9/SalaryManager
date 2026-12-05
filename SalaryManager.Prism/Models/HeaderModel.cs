@@ -36,7 +36,7 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
     }
 
     /// <summary> ViewModel - ヘッダー </summary>
-    internal override HeaderViewModel ViewModel { get; set; }
+    public override HeaderViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - メイン画面 </summary>
     internal MainWindowViewModel MainWindow { get; set; }
@@ -73,7 +73,7 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
     /// <summary>
     /// ←ボタン
     /// </summary>
-    internal void Return()
+    public void Return()
     {
         var yearMonth = this.YearMonth.AddMonths(-1);
 
@@ -86,7 +86,7 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
     /// <summary>
     /// →ボタン
     /// </summary>
-    internal void Proceed()
+    public void Proceed()
     {
         var yearMonth = this.YearMonth.AddMonths(1);
 
@@ -197,7 +197,8 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
 
         if (defaultEntity != null)
         {
-            defaultEntity.IsDefault = false;
+            defaultEntity = new HeaderEntity(defaultEntity.ID, defaultEntity.YearMonth, false,
+                                             defaultEntity.CreateDate, defaultEntity.UpdateDate);
             _repository.Save(defaultEntity);
         }
 
@@ -210,7 +211,7 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
     /// <summary>
     /// IsValid - 年
     /// </summary>
-    internal void IsValid_Year()
+    public void IsValid_Year()
     {
         var value = this.ViewModel.Year_Text;
         if (value.ToString().Length != 4)
@@ -224,7 +225,7 @@ public sealed class HeaderModel : ModelBase<HeaderViewModel>, IViewable
     /// <summary>
     /// IsValid - 月
     /// </summary>
-    internal void IsValid_Month()
+    public void IsValid_Month()
     {
         var value = this.ViewModel.Month_Text;
 

@@ -141,7 +141,7 @@ public sealed class OptionModel : ModelBase<GeneralOptionViewModel>
     }
 
     /// <summary> ViewModel - 全般設定 </summary>
-    internal override GeneralOptionViewModel ViewModel { get; set; }
+    public override GeneralOptionViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - スプレッドシート設定 </summary>
     internal SpreadSheetOptionViewModel SpreadSheetOption { get; set; }

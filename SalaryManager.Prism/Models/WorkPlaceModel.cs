@@ -30,7 +30,7 @@ public sealed class WorkPlaceModel : ModelBase<WorkPlaceViewModel>, IParallellyE
     }
 
     /// <summary> ViewModel - 勤務先 </summary>
-    internal override WorkPlaceViewModel ViewModel { get; set; }
+    public override WorkPlaceViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - ヘッダ </summary>
     internal HeaderViewModel Header { get; set; }

@@ -7,7 +7,7 @@
 public abstract class ModelBase<VM> where VM : class 
 {
     /// <summary> ViewModel </summary>
-    internal abstract VM ViewModel { get; set; }
+    public abstract VM ViewModel { get; set; }
 
     /// <summary>
     /// MetroWindow

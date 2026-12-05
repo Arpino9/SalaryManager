@@ -31,7 +31,7 @@ public sealed class CompanyModel : ModelBase<CompanyViewModel>, IEditableMaster
     }
 
     /// <summary> ViewModel - 職歴 </summary>
-    internal override CompanyViewModel ViewModel { get; set; }
+    public override CompanyViewModel ViewModel { get; set; }
 
     /// <summary>
     /// 初期化

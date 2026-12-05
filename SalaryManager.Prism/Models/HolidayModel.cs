@@ -17,7 +17,7 @@ public sealed class HolidayModel : ModelBase<HolidayViewModel>, IEditableMaster
     #endregion
 
     /// <summary> ViewModel - 職歴 </summary>
-    internal override HolidayViewModel ViewModel { get; set; }
+    public override HolidayViewModel ViewModel { get; set; }
 
     public void Initialize()
     {

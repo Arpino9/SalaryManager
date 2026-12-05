@@ -37,7 +37,7 @@ public class WorkingPlaceModel : ModelBase<WorkingPlaceViewModel>
     }
 
     /// <summary> ViewModel - 職歴 </summary>
-    internal override WorkingPlaceViewModel ViewModel { get; set; }
+    public override WorkingPlaceViewModel ViewModel { get; set; }
 
     /// <summary>
     /// 初期化

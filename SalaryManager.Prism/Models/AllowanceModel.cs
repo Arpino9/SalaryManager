@@ -30,13 +30,13 @@ public sealed class AllowanceModel : ModelBase<AllowanceViewModel>, IParallellyE
     }
 
     /// <summary> ViewModel - 支給額 </summary>
-    internal override AllowanceViewModel ViewModel { get; set; }
+    public override AllowanceViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - 支給額 </summary>
     internal HeaderViewModel Header { get; set; }
 
     /// <summary> ViewModel - 控除額 </summary>
-    internal DeductionViewModel ViewModel_Deduction { get; set; }
+    public DeductionViewModel ViewModel_Deduction { get; set; }
 
     /// <summary> ViewModel - 勤務先 </summary>
     internal WorkPlaceViewModel ViewModel_WorkPlace { get; set; }
@@ -276,7 +276,7 @@ public sealed class AllowanceModel : ModelBase<AllowanceViewModel>, IParallellyE
     /// <remarks>
     /// 差引支給額の値の正負によって、文字色を変更する。
     /// </remarks>
-    internal void ChangeColor()
+    public void ChangeColor()
     {
         var foreground = this.ViewModel.TotalDeductedSalary_Foreground;
 

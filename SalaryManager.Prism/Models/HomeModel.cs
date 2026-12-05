@@ -31,7 +31,7 @@ public sealed class HomeModel : ModelBase<HomeViewModel>, IEditableMaster
     }
 
     /// <summary> ViewModel - 職歴 </summary>
-    internal override HomeViewModel ViewModel { get; set; }
+    public override HomeViewModel ViewModel { get; set; }
 
     /// <summary>
     /// 初期化

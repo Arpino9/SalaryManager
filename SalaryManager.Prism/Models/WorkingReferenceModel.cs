@@ -33,7 +33,7 @@ public sealed class WorkingReferenceModel : ModelBase<WorkingReferenceViewModel>
     }
 
     /// <summary> ViewModel - 勤務備考 </summary>
-    internal override WorkingReferenceViewModel ViewModel { get; set; }
+    public override WorkingReferenceViewModel ViewModel { get; set; }
 
     /// <summary> ViewModel - メイン画面 </summary>
     internal MainWindowViewModel MainWindow { get; set; }
@@ -42,7 +42,7 @@ public sealed class WorkingReferenceModel : ModelBase<WorkingReferenceViewModel>
     internal HeaderViewModel Header { get; set; }
 
     /// <summary> ViewModel - 勤務先 </summary>
-    internal WorkPlaceViewModel WorkPlace { get; set; }
+    public WorkPlaceViewModel WorkPlace { get; set; }
 
     /// <summary> Entity - 勤務備考 </summary>
     public WorkingReferencesEntity Entity { get; set; }
