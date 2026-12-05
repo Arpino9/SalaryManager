@@ -12,9 +12,10 @@ public record class ColumnBase
     /// <summary>
     /// カラム取得
     /// </summary>
+    /// <typeparam name="E">Entityクラス</typeparam>
     /// <returns>カラム</returns>
-    private static IEnumerable<ColumnNameAttribute> GetColumns<T>()
-        => typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance)
+    private static IEnumerable<ColumnNameAttribute> GetColumns<E>() where E : ColumnBase
+        => typeof(E).GetProperties(BindingFlags.Public | BindingFlags.Instance)
                     .Select(property => property.GetCustomAttribute<ColumnNameAttribute>())
                     .OfType<ColumnNameAttribute>()
                     .Where(attribute => attribute.Showing);
@@ -22,14 +23,24 @@ public record class ColumnBase
     /// <summary>
     /// カラム取得
     /// </summary>
+    /// <typeparam name="E">Entityクラス</typeparam>
     /// <returns>カラム</returns>
-    public static IReadOnlyList<string> GetENColumns<T>()
-        => GetColumns<T>().Select(attribute => attribute.ENName).ToList();
+    protected static IEnumerable<(string Label, string Name)> GetColumnsPair<E>() where E : ColumnBase
+        => GetColumns<E>().Select(attribute => (attribute.Label, attribute.Name)).ToList();
 
     /// <summary>
-    /// カラム(日本名)取得
+    /// カラム名取得
     /// </summary>
+    /// <typeparam name="E">Entityクラス</typeparam>
+    /// <returns>カラム名</returns>
+    protected static IReadOnlyList<string> GetColumnsName<E>() where E : ColumnBase
+        => GetColumns<E>().Select(attribute => attribute.Name).ToList().AsReadOnly();
+
+    /// <summary>
+    /// ラベル名取得
+    /// </summary>
+    /// <typeparam name="E">Entityクラス</typeparam>
     /// <returns>カラム(日本名)</returns>
-    public static IReadOnlyList<string> GetJPColumns<T>()
-        => GetColumns<T>().Select(attribute => attribute.JPName).ToList();
+    protected static IReadOnlyList<string> GetColumnsLabel<E>() where E : ColumnBase
+        => GetColumns<E>().Select(attribute => attribute.Label).ToList().AsReadOnly();
 }

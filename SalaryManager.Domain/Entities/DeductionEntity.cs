@@ -77,4 +77,25 @@ public sealed record class DeductionEntity : ColumnBase, IEntity
     /// <summary> 控除額計 </summary>
     [ColumnName("TotalDeduct", "控除額計")]
     public MoneyValue TotalDeduct { get; }
+
+    /// <summary>
+    /// 支給額の金額カラム
+    /// </summary>
+    public static IReadOnlyList<string> ValueColumns
+    {
+        get => ColumnBase.GetColumnsName<DeductionEntity>()
+                         .Except(new[] { nameof(Remarks), nameof(TotalDeduct) })
+                         .ToList();
+    }
+
+    /// <summary>
+    /// カラム
+    /// </summary>
+    public static IReadOnlyList<(string Label, string Name)> Columns
+    {
+        get => ColumnBase.GetColumnsPair<DeductionEntity>()
+                         .Except(new[] { ("備考", nameof(Remarks)),
+                                         ("控除額計", nameof(TotalDeduct)) })
+                         .ToList();
+    }
 }

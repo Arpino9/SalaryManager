@@ -114,5 +114,35 @@ public sealed record class AllowanceValueEntity : ColumnBase, IEntity
     [ColumnName("TotalDeductedSalary", "差引支給額")]
     public MoneyValue TotalDeductedSalary { get; }
 
-    
+    /// <summary>
+    /// 支給額のラベルカラム
+    /// </summary>
+    public static IReadOnlyList<string> LabelColumns
+    { 
+        get => ColumnBase.GetColumnsLabel<AllowanceValueEntity>()
+                         .Except(new[] { "備考", "支給総計", "差引支給額" })
+                         .ToList();
+    }
+
+    /// <summary>
+    /// 支給額の金額カラム
+    /// </summary>
+    public static IReadOnlyList<string> ValueColumns
+    {
+        get => ColumnBase.GetColumnsName<AllowanceValueEntity>()
+                         .Except(new[] { nameof(Remarks), nameof(TotalSalary), nameof(TotalDeductedSalary) })
+                         .ToList();
+    }
+
+    /// <summary>
+    /// カラム
+    /// </summary>
+    public static IReadOnlyList<(string Label, string Name)> Columns
+    {
+        get => ColumnBase.GetColumnsPair<AllowanceValueEntity>()
+                         .Except(new[] { ("備考", nameof(Remarks)), 
+                                         ("支給総計", nameof(TotalSalary)), 
+                                         ("差引支給額", nameof(TotalDeductedSalary)) })
+                         .ToList();
+    }
 }
