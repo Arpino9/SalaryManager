@@ -35,47 +35,47 @@ public sealed record class DeductionEntity : ColumnBase, IEntity
     }
 
     /// <summary> 年月 </summary>
-    [ColumnName("YearMonth", "年月", false)]
+    [ColumnName(nameof(YearMonth), ColumnLabel.YearMonth, false)]
     public DateOnly YearMonth { get; }
 
     /// <summary> 健康保険 </summary>
-    [ColumnName("HealthInsurance", "健康保険")]
+    [ColumnName(nameof(HealthInsurance), ColumnLabel.Deduction.HealthInsurance)]
     public MoneyValue HealthInsurance { get; }
 
     /// <summary> 介護保険 </summary>
-    [ColumnName("NursingInsurance", "介護保険")]
+    [ColumnName(nameof(NursingInsurance), ColumnLabel.Deduction.NursingInsurance)]
     public MoneyValue NursingInsurance { get; }
 
     /// <summary> 厚生年金 </summary>
-    [ColumnName("WelfareAnnuity", "厚生年金")]
+    [ColumnName(nameof(WelfareAnnuity), ColumnLabel.Deduction.WelfareAnnuity)]
     public MoneyValue WelfareAnnuity { get; }
 
     /// <summary> 雇用保険 </summary>
-    [ColumnName("EmploymentInsurance", "雇用保険")]
+    [ColumnName(nameof(EmploymentInsurance), ColumnLabel.Deduction.EmploymentInsurance)]
     public MoneyValue EmploymentInsurance { get; }
 
     /// <summary> 所得税 </summary>
-    [ColumnName("IncomeTax", "所得税")]
+    [ColumnName(nameof(IncomeTax), ColumnLabel.Deduction.IncomeTax)]
     public MoneyValue IncomeTax { get; }
 
     /// <summary> 市町村税 </summary>
-    [ColumnName("MunicipalTax", "市町村税")]
+    [ColumnName(nameof(MunicipalTax), ColumnLabel.Deduction.MunicipalTax)]
     public MoneyValue MunicipalTax { get; }
 
     /// <summary> 互助会 </summary>
-    [ColumnName("FriendshipAssociation", "互助会")]
+    [ColumnName(nameof(FriendshipAssociation), ColumnLabel.Deduction.FriendshipAssociation)]
     public MoneyValue FriendshipAssociation { get; }
 
     /// <summary> 年末調整他 </summary>
-    [ColumnName("YearEndTaxAdjustment", "年末調整他")]
+    [ColumnName(nameof(YearEndTaxAdjustment), ColumnLabel.Deduction.YearEndTaxAdjustment)]
     public double YearEndTaxAdjustment { get; }
 
     /// <summary> 備考 </summary>
-    [ColumnName("Remarks", "備考")]
+    [ColumnName(nameof(Remarks), ColumnLabel.Remarks)]
     public string Remarks { get; }
 
     /// <summary> 控除額計 </summary>
-    [ColumnName("TotalDeduct", "控除額計")]
+    [ColumnName(nameof(TotalDeduct), ColumnLabel.Deduction.TotalDeduct)]
     public MoneyValue TotalDeduct { get; }
 
     /// <summary>

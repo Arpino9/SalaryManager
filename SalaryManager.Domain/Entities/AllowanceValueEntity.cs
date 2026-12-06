@@ -47,71 +47,71 @@ public sealed record class AllowanceValueEntity : ColumnBase, IEntity
     }
 
     /// <summary> 年月 </summary>
-    [ColumnName("YearMonth", "年月", false)]
+    [ColumnName(nameof(YearMonth), ColumnLabel.YearMonth, false)]
     public DateOnly YearMonth { get; }
 
     /// <summary> 基本給 </summary>
-    [ColumnName("BasicSalary", "基本給")]
+    [ColumnName(nameof(BasicSalary), ColumnLabel.Allowance.BasicSalary)]
     public MoneyValue BasicSalary { get; }
 
     /// <summary> 役職手当 </summary>
-    [ColumnName("ExecutiveAllowance", "役職手当")]
+    [ColumnName(nameof(ExecutiveAllowance), ColumnLabel.Allowance.ExecutiveAllowance)]
     public MoneyValue ExecutiveAllowance { get; }
 
     /// <summary> 扶養手当 </summary>
-    [ColumnName("DependencyAllowance", "扶養手当")]
+    [ColumnName(nameof(DependencyAllowance), ColumnLabel.Allowance.DependencyAllowance)]
     public MoneyValue DependencyAllowance { get; }
 
     /// <summary> 時間外手当 </summary>
-    [ColumnName("OvertimeAllowance", "時間外手当")]
+    [ColumnName(nameof(OvertimeAllowance), ColumnLabel.Allowance.OvertimeAllowance)]
     public MoneyValue OvertimeAllowance { get; }
 
     /// <summary> 休日割増 </summary>
-    [ColumnName("DaysoffIncreased", "休日割増")]
+    [ColumnName(nameof(DaysoffIncreased), ColumnLabel.Allowance.DaysoffIncreased)]
     public MoneyValue DaysoffIncreased { get; }
 
     /// <summary> 深夜割増 </summary>
-    [ColumnName("NightworkIncreased", "深夜割増")]
+    [ColumnName(nameof(NightworkIncreased), ColumnLabel.Allowance.NightworkIncreased)]
     public MoneyValue NightworkIncreased { get; }
 
     /// <summary> 住宅手当 </summary>
-    [ColumnName("HousingAllowance", "住宅手当")]
+    [ColumnName(nameof(HousingAllowance), ColumnLabel.Allowance.HousingAllowance)]
     public MoneyValue HousingAllowance { get; }
 
     /// <summary> 遅刻早退欠勤 </summary>
-    [ColumnName("LateAbsent", "遅刻早退欠勤")]
+    [ColumnName(nameof(LateAbsent), ColumnLabel.Allowance.LateAbsent)]
     public double LateAbsent { get; }
 
     /// <summary> 交通費 </summary>
-    [ColumnName("TransportationExpenses", "交通費")]
+    [ColumnName(nameof(TransportationExpenses), ColumnLabel.Allowance.TransportationExpenses)]
     public MoneyValue TransportationExpenses { get; }
 
     /// <summary> 在宅手当 </summary>
-    [ColumnName("ElectricityAllowance", "在宅手当")]
+    [ColumnName(nameof(ElectricityAllowance), ColumnLabel.Allowance.ElectricityAllowance)]
     public MoneyValue ElectricityAllowance { get; }
 
     /// <summary> 前払退職金 </summary>
-    [ColumnName("PrepaidRetirementPayment", "前払退職金")]
+    [ColumnName(nameof(PrepaidRetirementPayment), ColumnLabel.Allowance.PrepaidRetirementPayment)]
     public MoneyValue PrepaidRetirementPayment { get; }
 
     /// <summary> 特別手当 </summary>
-    [ColumnName("SpecialAllowance", "特別手当")]
+    [ColumnName(nameof(SpecialAllowance), ColumnLabel.Allowance.SpecialAllowance)]
     public double SpecialAllowance { get; }
 
     /// <summary> 予備 </summary>
-    [ColumnName("SpareAllowance", "予備")]
+    [ColumnName(nameof(SpareAllowance), ColumnLabel.Allowance.SpareAllowance)]
     public double SpareAllowance { get; }
 
     /// <summary> 備考 </summary>
-    [ColumnName("Remarks", "備考")]
+    [ColumnName(nameof(Remarks), ColumnLabel.Remarks)]
     public string Remarks { get; }
 
     /// <summary> 支給総計 </summary>
-    [ColumnName("TotalSalary", "支給総計")]
+    [ColumnName(nameof(TotalSalary), ColumnLabel.Allowance.TotalSalary)]
     public MoneyValue TotalSalary { get; }
 
     /// <summary> 差引支給額 </summary>
-    [ColumnName("TotalDeductedSalary", "差引支給額")]
+    [ColumnName(nameof(TotalDeductedSalary), ColumnLabel.Allowance.TotalDeductedSalary)]
     public MoneyValue TotalDeductedSalary { get; }
 
     /// <summary>
@@ -120,7 +120,8 @@ public sealed record class AllowanceValueEntity : ColumnBase, IEntity
     public static IReadOnlyList<string> LabelColumns
     { 
         get => ColumnBase.GetColumnsLabel<AllowanceValueEntity>()
-                         .Except(new[] { "備考", "支給総計", "差引支給額" })
+                         .Except(new[] { ColumnLabel.Remarks, ColumnLabel.Allowance.TotalSalary, 
+                                         ColumnLabel.Allowance.TotalDeductedSalary })
                          .ToList();
     }
 
@@ -140,9 +141,9 @@ public sealed record class AllowanceValueEntity : ColumnBase, IEntity
     public static IReadOnlyList<(string Label, string Name)> Columns
     {
         get => ColumnBase.GetColumnsPair<AllowanceValueEntity>()
-                         .Except(new[] { ("備考", nameof(Remarks)), 
-                                         ("支給総計", nameof(TotalSalary)), 
-                                         ("差引支給額", nameof(TotalDeductedSalary)) })
+                         .Except(new[] { (ColumnLabel.Remarks, nameof(Remarks)), 
+                                         (ColumnLabel.Allowance.TotalSalary, nameof(TotalSalary)), 
+                                         (ColumnLabel.Allowance.TotalDeductedSalary, nameof(TotalDeductedSalary)) })
                          .ToList();
     }
 }
